@@ -1,63 +1,92 @@
-"""Fetch LeetCode solved counts and rewrite the block between the README markers."""
-import json
-import os
-import re
-import urllib.request
-from datetime import datetime, timezone
+<div align="center">
 
-USERNAME = os.environ.get("LEETCODE_USERNAME", "VIJAYAN_G")
-START = "<!-- LEETCODE_SOLVED_START -->"
-END = "<!-- LEETCODE_SOLVED_END -->"
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:8E2DE2,100:4A00E0&height=200&section=header&text=Vijayan%20G&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=35&desc=AI%20%26%20Data%20Science%20Student" />
 
-QUERY = """
-query userStats($username: String!) {
-  allQuestionsCount { difficulty count }
-  matchedUser(username: $username) {
-    submitStatsGlobal { acSubmissionNum { difficulty count } }
-  }
-}
-"""
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=8E2DE2&center=true&vCenter=true&width=600&lines=B.Tech+AI+%26+Data+Science+Student;PHP+Full+Stack+Developer;Always+Learning+New+Technologies" />
 
+<br>
 
-def fetch():
-    payload = json.dumps({"query": QUERY, "variables": {"username": USERNAME}}).encode()
-    req = urllib.request.Request(
-        "https://leetcode.com/graphql",
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Referer": f"https://leetcode.com/u/{USERNAME}/",
-            "User-Agent": "Mozilla/5.0 (profile-readme-updater)",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)["data"]
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/vijayan29)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/vijayan29/)
+[![LeetCode](https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=leetcode&logoColor=black)](https://leetcode.com/u/VIJAYAN_G/)
+[![Codolio](https://img.shields.io/badge/Codolio-6C4CE0?style=for-the-badge&logo=curl&logoColor=white)](https://codolio.com/profile/vijayan@29)
+[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:your.email@example.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-4A00E0?style=for-the-badge&logo=vercel&logoColor=white)](https://your-portfolio-link.com)
 
+<img src="https://komarev.com/ghpvc/?username=vijayan29&label=Profile%20Views&color=8e2de2&style=for-the-badge" alt="Profile Views" />
 
-def main():
-    data = fetch()
-    solved = {d["difficulty"]: d["count"] for d in data["matchedUser"]["submitStatsGlobal"]["acSubmissionNum"]}
-    total = {d["difficulty"]: d["count"] for d in data["allQuestionsCount"]}
+<br><br>
 
-    block = (
-        f"{START}\n"
-        f"**Solved: {solved['All']} / {total['All']} problems** "
-        f"(Easy: {solved['Easy']} | Medium: {solved['Medium']} | Hard: {solved['Hard']})\n\n"
-        f"<sub>Last synced: {datetime.now(timezone.utc).strftime('%d %b %Y, %H:%M UTC')}</sub>\n"
-        f"{END}"
-    )
+<img src="https://raw.githubusercontent.com/vijayan29/vijayan29/output/github-contribution-grid-snake.svg" alt="Contribution Snake" width="100%" />
 
-    with open("README.md", encoding="utf-8") as f:
-        readme = f.read()
+</div>
 
-    new = re.sub(rf"{re.escape(START)}.*?{re.escape(END)}", block, readme, flags=re.S)
-    if new != readme:
-        with open("README.md", "w", encoding="utf-8") as f:
-            f.write(new)
-        print("README updated")
-    else:
-        print("No change")
+<br>
 
+## 🚀 About Me
 
-if __name__ == "__main__":
-    main()
+B.Tech student in **Artificial Intelligence & Data Science** with a focus on **PHP full stack development**. Oracle Cloud Infrastructure Foundations Associate (2026). Currently leveling up in Laravel, React, and DevOps.
+
+> 🎯 Open to internship and entry-level developer opportunities.
+
+<div align="center">
+
+[![Resume](https://img.shields.io/badge/📄_Resume-View_/_Download-8E2DE2?style=for-the-badge)](https://your-resume-link.com)
+[![Portfolio](https://img.shields.io/badge/🌐_Portfolio-Visit_Site-4A00E0?style=for-the-badge)](https://your-portfolio-link.com)
+
+</div>
+
+<br>
+
+## 🛠️ Technical Skills
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=php,js,html,css,mysql,git,github,vscode,azure&theme=dark" />
+
+</div>
+
+[![Oracle Cloud](https://img.shields.io/badge/Oracle_Cloud_Infrastructure-F80000?style=flat-square&logo=oracle&logoColor=white)](https://www.oracle.com/cloud/)
+
+| Category | Stack |
+|---|---|
+| 💻 **Languages** | PHP · JavaScript · HTML5 · CSS3 · SQL |
+| 🗄️ **Database** | MySQL |
+| ☁️ **Cloud Computing** | Oracle Cloud Infrastructure (OCI) · Cloud Fundamentals · Cloud Security Basics |
+| 🧰 **Tools & Platforms** | Git · GitHub · VS Code · XAMPP |
+| 🌱 **Currently Learning** | Laravel · React · DevOps |
+
+<br>
+
+## 📊 GitHub Stats
+
+<div align="center">
+
+<img height="165" src="https://github-readme-stats.vercel.app/api?username=vijayan29&show_icons=true&theme=radical&hide_border=true&bg_color=0D1117&title_color=8E2DE2&icon_color=4A00E0" />
+<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=vijayan29&layout=compact&theme=radical&hide_border=true&bg_color=0D1117&title_color=8E2DE2" />
+
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=vijayan29&theme=radical&hide_border=true&background=0D1117&ring=8E2DE2&fire=4A00E0" />
+
+</div>
+
+<br>
+
+## 🧩 LeetCode Stats
+
+<div align="center">
+
+<img src="https://leetcode-stats-six.vercel.app/?username=VIJAYAN_G&theme=dark" alt="LeetCode Stats" />
+
+</div>
+
+<!-- LEETCODE_SOLVED_START -->
+**Solved: 0 / 0 problems** (Easy: 0 | Medium: 0 | Hard: 0)
+<!-- LEETCODE_SOLVED_END -->
+
+<br>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:4A00E0,100:8E2DE2&height=100&section=footer" width="100%" />
+
+<div align="center">
+<sub>⭐ Thanks for visiting — feel free to connect on <a href="https://www.linkedin.com/in/vijayan29/">LinkedIn</a>.</sub>
+</div>
